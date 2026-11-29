@@ -1,0 +1,126 @@
+---
+title: "SEMANA 6 - Visualización y analisis de datos"
+author: "MARIANA DEL CARMEN AGILAR FLORES"
+format: html
+editor: visual
+---
+
+# SEMANA 6
+
+# 1. Cálculo del tamaño de muestra y análisis de poder estadístico
+
+```{r}
+install.packages("epiR")
+```
+
+```{r}
+library(epiR)
+```
+
+# 1. Cálculo del tamaño de muestra para un estudio de prevalencia de diabetes (survey)
+
+Para el cálculo de muestra de un estudio de prevalencia es necesaria la información sobre la prevalencia esperada (Py) y, opcionalmente, el tamaño de la población.
+
+***Prevalencia de diabetes y glucemia en ayunas alterada en Perú: informe de PERUDIAB, un estudio longitudinal nacional de base poblacional urbano.***
+
+**Caso 1: Un grupo de investigadores desea determinar la prevalencia de diabetes mellitus en adultos de 25 años a más en el Perú. Un estudio previo denominado PERUDIAB, realizado entre los años 2010 y 2012 en una población urbana y periurbana del Perú, evaluó a 1 677 adultos de 25 años a más mediante un muestreo aleatorio por conglomerados. Los resultados determinaron que la prevalencia nacional estimada de diabetes mellitus fue del 7,0 % (IC del 95 %: 5,3 %–8,7 %), mientras que en Lima Metropolitana alcanzó el 8,4 % (IC del 95 %: 5,6 %–11,3 %) ([10.1136/bmjdrc-2015-000110](https://doi.org/10.1136/bmjdrc-2015-000110)).**
+
+Aquí, usamos la función **epi.sssimpleestb():** Sample size to estimate a binary outcome using simple random sampling, para calcular el tamaño de muestra necesario para estimar la prevalencia de diabetes mellitus en adultos de 25 años a más en el Perú, considerando una prevalencia del 7,0 % reportada en el estudio PERUDIAB.
+
+```{r}
+epi.sssimpleestb(
+  N = NA,
+  Py = 0.07,
+  epsilon = 0.20,
+  error = "relative",
+  se = 1,
+  sp = 1,
+  nfractional = FALSE,
+  conf.level = 0.95
+)
+```
+
+# 2. Cálculo de muestra para un estudio de casos y controles
+
+***Prevalencia de diabetes y glucemia en ayunas alterada en Perú: informe de PERUDIAB, un estudio longitudinal nacional de base poblacional urbano.***
+
+**Caso 2: Un grupo de investigadores desea evaluar la asociación entre la circunferencia de cintura elevada y la diabetes mellitus tipo 2 en adultos. Para ello, se comparará un grupo de pacientes diagnosticados con diabetes mellitus tipo 2 (casos) y otro grupo de personas sin diabetes mellitus tipo 2 (controles).**
+
+**Se plantea que el número de casos y controles sea igual. Un estudio previo realizado en el sur de la India por Awasthi et al. (2017), que incluyó 102 participantes (51 casos y 51 controles), reportó una razón de momios (OR) de 3,56 y una frecuencia de circunferencia de cintura elevada del 45,1 % en los controles** **([PMC5432780](https://pmc.ncbi.nlm.nih.gov/articles/PMC5432780/))**
+
+¿Cuál sería el tamaño de muestra necesario para realizar un estudio de casos y controles?
+
+Aquí, usamos la función **epi.sscc()**: Sample size, power or minimum detectable odds ratio for an unmatched or matched case-control study, para calcular el tamaño de muestra necesario para evaluar la asociación entre la circunferencia de cintura elevada y la diabetes mellitus tipo 2.
+
+```{r}
+epi.sscc(
+  OR = 3.56,
+  p1 = NA,
+  p0 = 0.451,
+  n = NA,
+  power = 0.80,
+  r = 1,
+  phi.coef = 0,
+  design = 1,
+  sided.test = 2,
+  conf.level = 0.95
+)
+```
+
+Es necesario considerar una muestra de 43 casos y 43 controles, haciendo un total de 86 participantes, para evaluar la asociación entre la circunferencia de cintura elevada y la diabetes mellitus tipo 2.
+
+# 3. Cálculo de muestra para un estudio de cohorte
+
+***Causas del exceso de mortalidad en pacientes diabéticos sin enfermedad coronaria: un estudio de cohorte que revela las contribuciones endocrinológicas.***
+
+**Caso 3. Un grupo de investigadores desea evaluar el efecto de la diabetes mellitus sobre el riesgo de mortalidad en pacientes sin enfermedad arterial coronaria. Para ello, reclutarán pacientes con diabetes mellitus (expuestos) y pacientes sin diabetes mellitus (no expuestos), a quienes seguirán durante un periodo máximo de 10 años para identificar los fallecimientos.**
+
+**Los investigadores buscan tener un 80 % de poder estadístico para detectar diferencias en la mortalidad entre ambos grupos, utilizando un nivel de significancia de 0,05. Un estudio previo realizado en Dinamarca por Birindwa et al. (2024) reportó que, a los 10 años, la mortalidad acumulada fue del 27,9 % en pacientes con diabetes mellitus, mientras que en los pacientes sin diabetes mellitus la mortalidad acumulada fue del 19,7 %, considerando en ambos grupos a pacientes sin enfermedad arterial coronaria ([10.2147/CLEP.S463363](https://doi.org/10.2147/clep.s463363)).**
+
+¿Cuál sería el tamaño de muestra necesario para los grupos de expuestos (con diabetes mellitus) y no expuestos (sin diabetes mellitus)?
+
+Para responder, utilizamos la función **epi.sscohortc()**: Sample size, power or minimum detectable risk ratio for a cohort study using cumulative incidence data.
+
+```{r}
+epi.sscohortc(
+  irexp1 = 0.279,
+  irexp0 = 0.197,
+  n = NA,
+  power = 0.80,
+  r = 1,
+  design = 1,
+  sided.test = 2,
+  nfractional = FALSE,
+  conf.level = 0.95
+)
+```
+
+Es necesario considerar una muestra de 423 pacientes expuestos (con diabetes mellitus) y 423 pacientes no expuestos (sin diabetes mellitus), haciendo un total de 846 participantes, para evaluar las diferencias en el riesgo de mortalidad entre ambos grupos.
+
+# 4. Cálculon de poder estadistico
+
+**Caso 4. Un grupo de investigadores desea evaluar el efecto de la diabetes mellitus sobre el riesgo de mortalidad en pacientes sin enfermedad arterial coronaria. Para ello, reclutarán pacientes con diabetes mellitus y pacientes sin diabetes mellitus, a quienes seguirán durante un periodo máximo de 10 años para identificar los casos de fallecimiento.**
+
+**Se plantea incluir a 423 pacientes con diabetes mellitus y 423 pacientes sin diabetes mellitus, de acuerdo con el tamaño de muestra obtenido en el Caso 3, con el objetivo de detectar diferencias en el riesgo de mortalidad asociado a la diabetes mellitus, utilizando un nivel de significancia de 0,05.**
+
+**Un estudio previo realizado en Dinamarca por Birindwa et al. (2024) reportó que, entre los pacientes sin enfermedad arterial coronaria, la mortalidad acumulada a los 10 años fue del 19,7 % en aquellos sin diabetes mellitus y del 27,9 % en aquellos con diabetes mellitus ([10.2147/CLEP.S463363](https://doi.org/10.2147/clep.s463363)).**
+
+¿Cuál es el poder estadístico con el tamaño de muestra propuesto para cada grupo?
+
+Para responder, utilizamos la función **epi.sscohortc()**: Sample size, power or minimum detectable incidence risk ratio for a cohort study using individual count data.
+
+```{r}
+epi.sscohortc(
+  irexp1 = 0.279,
+  irexp0 = 0.197,
+  n = 846,
+  power = NA,
+  r = 1,
+  design = 1,
+  sided.test = 2,
+  nfractional = FALSE,
+  conf.level = 0.95
+)
+```
+
+Tendremos un poder estadístico de 80,07 % para rechazar correctamente la hipótesis nula cuando esta sea falsa, considerando una muestra de 423 pacientes con diabetes mellitus y 423 pacientes sin diabetes mellitus.
